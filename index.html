@@ -256,6 +256,7 @@
                     <select id="param-peak-method" class="form-control">
                         <option value="kairi" selected>Kairiゼロ交差</option>
                         <option value="swing">スイングピボット</option>
+                        <option value="validated">支持・抵抗線（接触点で検証）</option>
                     </select>
                 </div>
 
@@ -264,8 +265,11 @@
                     <select id="param-mtf-filter" class="form-control">
                         <option value="none" selected>無効 (日足のみ)</option>
                         <option value="weekly">週足トレンド同調 (RSI 50基準)</option>
+                        <option value="20d">20日足トレンド同調</option>
+                        <option value="25d">25日足トレンド同調</option>
+                        <option value="30d">30日足トレンド同調</option>
                     </select>
-                    <span class="help-text">週足トレンドに逆らう無駄なトレード（ダマシ）を排除します</span>
+                    <span class="help-text">基準足RSIが50以上なら買い、50未満なら売り。20・25・30日足は日足を指定本数ずつまとめ、完成した翌取引日から使います。</span>
                 </div>
 
                 <div class="form-group" id="group-swing-period" style="display: none;">
@@ -425,7 +429,7 @@
                                         <th>ブレイクアウト価格</th>
                                         <th>RSI値</th>
                                         <th>ブレイク目標線値</th>
-                                        <th>根拠 (日足＋週足)</th>
+                                        <th>根拠 (日足＋基準足)</th>
                                         <th>チャートへ</th>
                                     </tr>
                                 </thead>
@@ -469,7 +473,7 @@
                                 </li>
                                 <li>
                                     <strong>マルチタイムフレーム（MTF）フィルター</strong><br>
-                                    週足の確定RSIトレンドをフィルターとして適用します。週足RSIが強気（50以上）の時は買いシグナルのみ、弱気（50未満）の時は売りシグナルのみに取引を限定することで、上位トレンドに逆らう無駄なトレード（ダマシ）を抑制します。
+                                    週足・20日足・25日足・30日足から基準足を選びます。日足のブレイクのうち、基準足RSIが50以上なら買い、50未満なら売りだけを残します。複数日足は取得データの先頭から区切るため、開始日を変えると結果が変わる場合があります。
                                 </li>
                                 <li>
                                     <strong>リペイント検証（Walk-Forward Replay）</strong><br>
@@ -1210,6 +1214,7 @@
     </div>
 
     <!-- App JavaScript -->
+    <script src="scripts/validated_lines.js"></script>
     <script src="rsi_breakout.js"></script>
 </body>
 </html>

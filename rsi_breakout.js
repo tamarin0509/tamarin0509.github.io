@@ -31,7 +31,7 @@ const state = {
         nLines: 3,
         peakMethod: 'kairi',
         swingPeriod: 10,
-        mtfFilter: 'none' // 'none' or 'weekly'
+        mtfFilter: 'none'
     },
     rawData: null,
     candles: null,
@@ -263,7 +263,7 @@ function setupSliders() {
         const toggleMethodUI = (method) => {
             const groupSwing = document.getElementById('group-swing-period');
             const groupMinGap = document.getElementById('group-min-gap');
-            if (method === 'swing') {
+            if (method === 'swing' || method === 'validated') {
                 if (groupSwing) groupSwing.style.display = 'block';
                 if (groupMinGap) groupMinGap.style.display = 'none';
             } else {
@@ -1132,7 +1132,7 @@ function buildWeeklyOverlayCandles(dailyCandles) {
 }
 
 // シグナルの根拠テキストを生成（日足RSI水準・MA方向・週足RSI整合）
-function getSignalRationale(sig, rsi, rsiMa, weeklyCandles, weeklyRsiValues) {
+function getSignalRationale(sig, rsi, rsiMa, reference) {
     const i = sig.index;
     const rsiVal = sig.rsi;
     const maVal = rsiMa ? rsiMa[i] : null;
@@ -1165,14 +1165,13 @@ function getSignalRationale(sig, rsi, rsiMa, weeklyCandles, weeklyRsiValues) {
         else if (sig.type === 'SELL' && diff < -1.5) reasons.push('RSI<MA✓');
     }
 
-    // 週足RSIの整合確認
-    if (weeklyCandles && weeklyRsiValues) {
-        const wRsi = getPrecedingWeeklyRsi(sig.time, weeklyCandles, weeklyRsiValues);
+    if (reference) {
+        const wRsi = reference.at(i);
         if (wRsi != null) {
             const wAligned = (sig.type === 'BUY' && wRsi >= 50) || (sig.type === 'SELL' && wRsi < 50);
             const wCounter = (sig.type === 'BUY' && wRsi < 50) || (sig.type === 'SELL' && wRsi >= 50);
-            if (wAligned) reasons.push(`週足RSI${wRsi.toFixed(0)}同調✓`);
-            else if (wCounter) reasons.push(`週足RSI${wRsi.toFixed(0)}逆行⚠`);
+            if (wAligned) reasons.push(`${reference.label}RSI${wRsi.toFixed(1)}同調✓`);
+            else if (wCounter) reasons.push(`${reference.label}RSI${wRsi.toFixed(1)}逆行⚠`);
         }
     }
 
@@ -1208,19 +1207,42 @@ function getPrecedingWeeklyRsi(dailyTimeStr, weeklyCandles, weeklyRsi) {
     return bestRsi;
 }
 
+const REFERENCE_DAYS = { '20d': 20, '25d': 25, '30d': 30 };
+
+function buildReferenceRsi(candles, mode, period) {
+    if (mode === 'weekly') {
+        const weeks = buildWeeklyCandles(candles);
+        const values = calculateRSI(weeks, period);
+        return { label: '週足', at: i => getPrecedingWeeklyRsi(candles[i].time, weeks, values) };
+    }
+    const size = REFERENCE_DAYS[mode];
+    if (!size) return null;
+    const bars = [];
+    for (let start = 0; start + size <= candles.length; start += size) {
+        const block = candles.slice(start, start + size);
+        const last = block[size - 1];
+        bars.push({ time: last.time, open: block[0].open, close: last.close,
+            high: Math.max(...block.map(c => c.high)), low: Math.min(...block.map(c => c.low)) });
+    }
+    const values = calculateRSI(bars, period);
+    // 足を閉じた翌日から利用する。末尾を追加しても過去の対応は変わらない。
+    return { label: `${size}日足`, at: i => values[Math.floor(i / size) - 1] ?? null };
+}
+
 // Calculate RSI Trendlines and Breakout Signals exactly using the MQL4 algorithm
 function calculateRsiBreakout(candles, rsi, rsiMa, params) {
     const N = candles.length;
     const peakMethod = params.peakMethod || 'kairi';
 
-    // --- 週足合成とRSI計算 ---
-    let weeklyCandles = [];
-    let weeklyRsi = [];
-    if (params.mtfFilter === 'weekly') {
-        weeklyCandles = buildWeeklyCandles(candles);
-        weeklyRsi = calculateRSI(weeklyCandles, params.rsiPeriod);
-    }
+    const reference = buildReferenceRsi(candles, params.mtfFilter, params.rsiPeriod);
+    const passesFilter = (i, type) => {
+        if (!reference) return true;
+        const value = reference.at(i);
+        if (value == null) return params.mtfFilter === 'weekly'; // preserve legacy weekly warm-up
+        return type === 'BUY' ? value >= 50 : value < 50;
+    };
 
+    if (peakMethod === 'validated') return calculateValidatedLines(candles, rsi, params, passesFilter);
     if (peakMethod === 'swing') {
         const left = Math.floor(params.swingPeriod || 10);
         const right = Math.floor(params.swingPeriod || 10);
@@ -1282,12 +1304,7 @@ function calculateRsiBreakout(candles, rsi, rsiMa, params) {
                     if (rsi[k] != null && rsi[k] - resLine.valAt(k) <= 0) { cameFromBelow = true; break; }
                 }
                 if (cameFromBelow && penI > params.margin && penPrev <= params.margin) {
-                    let passedFilter = true;
-                    if (params.mtfFilter === 'weekly') {
-                        const wRsi = getPrecedingWeeklyRsi(candles[i].time, weeklyCandles, weeklyRsi);
-                        if (wRsi !== null && wRsi < 50) passedFilter = false;
-                    }
-                    if (passedFilter) {
+                    if (passesFilter(i, 'BUY')) {
                         signals.push({
                             time: candles[i].time,
                             index: i,
@@ -1311,12 +1328,7 @@ function calculateRsiBreakout(candles, rsi, rsiMa, params) {
                     if (rsi[k] != null && supLine.valAt(k) - rsi[k] <= 0) { cameFromAbove = true; break; }
                 }
                 if (cameFromAbove && penI > params.margin && penPrev <= params.margin) {
-                    let passedFilter = true;
-                    if (params.mtfFilter === 'weekly') {
-                        const wRsi = getPrecedingWeeklyRsi(candles[i].time, weeklyCandles, weeklyRsi);
-                        if (wRsi !== null && wRsi >= 50) passedFilter = false;
-                    }
-                    if (passedFilter) {
+                    if (passesFilter(i, 'SELL')) {
                         signals.push({
                             time: candles[i].time,
                             index: i,
@@ -1516,12 +1528,7 @@ function calculateRsiBreakout(candles, rsi, rsiMa, params) {
     for (let i = N - 1; i >= 0; i--) {
         const jsIdx = N - 1 - i;
         if (buf5_mt4[i] !== null) {
-            let passedFilter = true;
-            if (params.mtfFilter === 'weekly') {
-                const wRsi = getPrecedingWeeklyRsi(candles[jsIdx].time, weeklyCandles, weeklyRsi);
-                if (wRsi !== null && wRsi < 50) passedFilter = false;
-            }
-            if (passedFilter) {
+            if (passesFilter(jsIdx, 'BUY')) {
                 signals.push({
                     time: candles[jsIdx].time,
                     index: jsIdx,
@@ -1534,12 +1541,7 @@ function calculateRsiBreakout(candles, rsi, rsiMa, params) {
             }
         }
         if (buf6_mt4[i] !== null) {
-            let passedFilter = true;
-            if (params.mtfFilter === 'weekly') {
-                const wRsi = getPrecedingWeeklyRsi(candles[jsIdx].time, weeklyCandles, weeklyRsi);
-                if (wRsi !== null && wRsi >= 50) passedFilter = false;
-            }
-            if (passedFilter) {
+            if (passesFilter(jsIdx, 'SELL')) {
                 signals.push({
                     time: candles[jsIdx].time,
                     index: jsIdx,
@@ -1583,7 +1585,7 @@ function calculateWalkForwardReplay(candles, params) {
     const N = candles.length;
     
     // Starting index to have enough bars for indicator calculations
-    const startIdx = Math.max(50, params.rsiPeriod + params.maPeriod + 10);
+    const startIdx = params.peakMethod === 'validated' ? params.rsiPeriod : Math.max(50, params.rsiPeriod + params.maPeriod + 10);
     
     for (let t = startIdx; t < N; t++) {
         // Slice data as-of index t (only historical data up to day t)
@@ -1605,7 +1607,8 @@ function calculateWalkForwardReplay(candles, params) {
                 price: lastSignal.price,
                 rsi: lastSignal.rsi,
                 lineValue: lastSignal.lineValue,
-                description: lastSignal.description
+                description: lastSignal.description,
+                ...(lastSignal.anchors && { anchors: lastSignal.anchors, touches: lastSignal.touches })
             });
         }
     }
@@ -1989,9 +1992,8 @@ function renderAnalysis(candles, rsi, rsiMa, analysis) {
     });
     state.charts.series.trendlines = [];
 
-    // 週足データを事前計算（根拠表示用）
-    const weeklyCandles = buildWeeklyCandles(candles);
-    const weeklyRsiValues = calculateRSI(weeklyCandles, state.params.rsiPeriod);
+    // 無効時のみ、従来どおり参考情報として週足を表示する。
+    const reference = buildReferenceRsi(candles, state.params.mtfFilter === 'none' ? 'weekly' : state.params.mtfFilter, state.params.rsiPeriod);
 
     // 週足チャートが表示中であれば更新
     const weeklySectionEl = document.getElementById('weekly-chart-section');
@@ -2049,7 +2051,7 @@ function renderAnalysis(candles, rsi, rsiMa, analysis) {
 
         const futureData = [];
         // Project all the way to the end of the data array, but stop if out of bounds [0, 100]
-        for (let i = line.tEnd; i < candles.length; i++) {
+        for (let i = line.tEnd; i <= (line.drawUntil ?? candles.length - 1); i++) {
             const val = line.rsiEnd + line.slope * (i - line.tEnd);
             if (val < 0 || val > 100) {
                 break;
@@ -2199,7 +2201,12 @@ function renderAnalysis(candles, rsi, rsiMa, analysis) {
     const tableBody = document.getElementById('signals-table').querySelector('tbody');
     
     if (allSignalsChronological.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="8" class="no-data">このパラメータ条件ではブレイクアウトが検出されませんでした。</td></tr>`;
+        const size = REFERENCE_DAYS[state.params.mtfFilter];
+        const required = size * (state.params.rsiPeriod + 1) + 1;
+        const message = size && candles.length < required
+            ? `${size}日足RSIの履歴が不足しています。日足${required}本以上が必要です（現在${candles.length}本）。分析期間を延ばしてください。`
+            : 'このパラメータ条件ではブレイクアウトが検出されませんでした。';
+        tableBody.innerHTML = `<tr><td colspan="8" class="no-data">${message}</td></tr>`;
     } else {
         // Reverse array to show newest first in the log table
         const reversedSignals = [...allSignalsChronological].reverse();
@@ -2218,7 +2225,8 @@ function renderAnalysis(candles, rsi, rsiMa, analysis) {
                 statusText = '<span style="color:#f59e0b; font-weight:600;"><i data-lucide="info" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"></i>実戦のみ (遅延確定)</span>';
             }
 
-            const rationale = getSignalRationale(sig, rsi, rsiMa, weeklyCandles, weeklyRsiValues);
+            const rationale = [sig.anchors && `${sig.anchors.join(' → ')}（${sig.touches}点接触）`,
+                getSignalRationale(sig, rsi, rsiMa, reference)].filter(Boolean).join(' / ');
             const rationaleColor = sig.type === 'BUY' ? 'rgba(16,185,129,0.85)' : 'rgba(244,63,94,0.85)';
 
             return `

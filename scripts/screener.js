@@ -308,6 +308,13 @@ function calculateRsiBreakout(candles, rsi, rsiMa, params) {
         weeklyRsi = calculateRSI(weeklyCandles, params.rsiPeriod);
     }
 
+    if (peakMethod === 'validated') {
+        return require('./validated_lines').calculateValidatedLines(candles, rsi, params, (i, type) => {
+            if (params.mtfFilter !== 'weekly') return true;
+            const value = getPrecedingWeeklyRsi(candles[i].time, weeklyCandles, weeklyRsi);
+            return value == null || (type === 'BUY' ? value >= 50 : value < 50);
+        });
+    }
     if (peakMethod === 'swing') {
         const left = Math.floor(params.swingPeriod || 10);
         const right = Math.floor(params.swingPeriod || 10);
@@ -578,7 +585,7 @@ function calculateRsiBreakout(candles, rsi, rsiMa, params) {
 function calculateWalkForwardReplay(candles, params) {
     const replaySignals = [];
     const N = candles.length;
-    const startIdx = Math.max(50, params.rsiPeriod + params.maPeriod + 10);
+    const startIdx = params.peakMethod === 'validated' ? params.rsiPeriod : Math.max(50, params.rsiPeriod + params.maPeriod + 10);
     
     for (let t = startIdx; t < N; t++) {
         const slice = candles.slice(0, t + 1);
@@ -595,7 +602,8 @@ function calculateWalkForwardReplay(candles, params) {
                 price: lastSignal.price,
                 rsi: lastSignal.rsi,
                 lineValue: lastSignal.lineValue,
-                description: lastSignal.description
+                description: lastSignal.description,
+                ...(lastSignal.anchors && { anchors: lastSignal.anchors, touches: lastSignal.touches })
             });
         }
     }
