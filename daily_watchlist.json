@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T19:55:39.455Z",
+  "generatedAt": "2026-12-13T18:01:27.664Z",
   "tradingDay": "2026-12-11",
   "totalAlerts": 61,
   "alerts": [
@@ -399,42 +399,6 @@
         "takeProfitPct": -40.83,
         "riskRewardRatio": 1.8,
         "executionNote": "【空売り指示】エントリー: 5,103以上 | 損切り(SL): 6,261 (+22.7%) | 利確(TP): 3,019 (-40.8%) | RR: 1:1.8"
-      }
-    },
-    {
-      "symbol": "BTC-USD",
-      "name": "ビットコイン (BTC/USD)",
-      "sector": "暗号資産",
-      "type": "crypto",
-      "triggers": [
-        "D1",
-        "D3"
-      ],
-      "triggerDetails": "日足RSIブレイク(BUY) ＋ 25日乖離率 -13.5% (買圏)",
-      "dailyRsi": 31.92,
-      "dailyKairi25": -13.51,
-      "bollinger": {
-        "upper": 66666.5653,
-        "mid": 53657.7447,
-        "lower": 40648.9241,
-        "percentB": 0.27
-      },
-      "maCross": null,
-      "close": 47676.1016,
-      "changePercent": 1.59,
-      "action": "BUY",
-      "priority": "HIGH",
-      "note": "25日乖離率(-13.5%)押し目圏 ＋ 日足RSIブレイクアウト。短期の押し目買いポイント。",
-      "tradePlan": {
-        "entryType": "成行 / 押し目買付",
-        "entryTarget": 47676.1016,
-        "entryRange": "40,653 〜 47,676",
-        "stopLoss": 40250.97,
-        "stopLossPct": -15.57,
-        "takeProfit": 64478.36,
-        "takeProfitPct": 35.24,
-        "riskRewardRatio": 2.26,
-        "executionNote": "【買付指示】エントリー: 47,676以下 | 損切り(SL): 40,251 (-15.6%) | 利確(TP): 64,478 (+35.2%) | RR: 1:2.3"
       }
     },
     {
@@ -1859,6 +1823,41 @@
       }
     },
     {
+      "symbol": "BTC-USD",
+      "name": "ビットコイン (BTC/USD)",
+      "sector": "暗号資産",
+      "type": "crypto",
+      "triggers": [
+        "D3"
+      ],
+      "triggerDetails": "25日乖離率 -11.6% (買圏)",
+      "dailyRsi": 33.92,
+      "dailyKairi25": -11.62,
+      "bollinger": {
+        "upper": 65741.1001,
+        "mid": 53003.183,
+        "lower": 40265.2659,
+        "percentB": 0.311
+      },
+      "maCross": null,
+      "close": 48193.7891,
+      "changePercent": 1.24,
+      "action": "BUY",
+      "priority": "MEDIUM",
+      "note": "25日乖離率(-11.6%)下限到達。売られ過ぎからの自律反発狙い。",
+      "tradePlan": {
+        "entryType": "成行 / 押し目買付",
+        "entryTarget": 48193.7891,
+        "entryRange": "40,653 〜 48,194",
+        "stopLoss": 40250.97,
+        "stopLossPct": -16.48,
+        "takeProfit": 62490.86,
+        "takeProfitPct": 29.67,
+        "riskRewardRatio": 1.8,
+        "executionNote": "【買付指示】エントリー: 48,194以下 | 損切り(SL): 40,251 (-16.5%) | 利確(TP): 62,491 (+29.7%) | RR: 1:1.8"
+      }
+    },
+    {
       "symbol": "ETH-USD",
       "name": "イーサリアム (ETH/USD)",
       "sector": "暗号資産",
@@ -1866,31 +1865,31 @@
       "triggers": [
         "D3"
       ],
-      "triggerDetails": "25日乖離率 -8.1% (買圏)",
-      "dailyRsi": 35.77,
-      "dailyKairi25": -8.09,
+      "triggerDetails": "25日乖離率 -6.1% (買圏)",
+      "dailyRsi": 37.78,
+      "dailyKairi25": -6.05,
       "bollinger": {
-        "upper": 1800.5705,
-        "mid": 1560.9184,
-        "lower": 1321.2663,
-        "percentB": 0.294
+        "upper": 1781.6068,
+        "mid": 1549.4257,
+        "lower": 1317.2446,
+        "percentB": 0.358
       },
       "maCross": null,
-      "close": 1462.15,
-      "changePercent": 0.93,
+      "close": 1483.4399,
+      "changePercent": 1.77,
       "action": "BUY",
       "priority": "MEDIUM",
-      "note": "25日乖離率(-8.1%)下限到達。売られ過ぎからの自律反発狙い。",
+      "note": "25日乖離率(-6.1%)下限到達。売られ過ぎからの自律反発狙い。",
       "tradePlan": {
         "entryType": "成行 / 押し目買付",
-        "entryTarget": 1462.15,
-        "entryRange": "1,239 〜 1,462",
+        "entryTarget": 1483.4399,
+        "entryRange": "1,239 〜 1,483",
         "stopLoss": 1226.84,
-        "stopLossPct": -16.09,
-        "takeProfit": 1885.71,
-        "takeProfitPct": 28.97,
+        "stopLossPct": -17.3,
+        "takeProfit": 1945.32,
+        "takeProfitPct": 31.14,
         "riskRewardRatio": 1.8,
-        "executionNote": "【買付指示】エントリー: 1,462以下 | 損切り(SL): 1,227 (-16.1%) | 利確(TP): 1,886 (+29.0%) | RR: 1:1.8"
+        "executionNote": "【買付指示】エントリー: 1,483以下 | 損切り(SL): 1,227 (-17.3%) | 利確(TP): 1,945 (+31.1%) | RR: 1:1.8"
       }
     },
     {
