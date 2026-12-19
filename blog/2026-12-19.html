@@ -1,0 +1,496 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週次レポート 2026-12-19 | RSI Breakout Screener</title>
+<style>
+    :root {
+        --bg-primary: #0a0e17; --bg-card: rgba(22, 30, 49, 0.65);
+        --border-color: rgba(255, 255, 255, 0.08);
+        --text-main: #f1f5f9; --text-muted: #94a3b8; --text-dim: #64748b;
+        --accent: #6366f1;
+        --color-buy: #10b981; --color-sell: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        background: var(--bg-primary); color: var(--text-main);
+        font-family: 'Noto Sans JP', 'Outfit', sans-serif;
+        line-height: 1.7; padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; border-left: 4px solid var(--accent); padding-left: 0.6rem; }
+    .meta { color: var(--text-dim); font-size: 0.85rem; margin-bottom: 1.5rem; }
+    .summary-cards { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
+    .summary-card {
+        background: var(--bg-card); border: 1px solid var(--border-color);
+        border-radius: 10px; padding: 0.75rem 1.25rem; min-width: 140px;
+    }
+    .summary-card .label { font-size: 0.75rem; color: var(--text-muted); }
+    .summary-card .value { font-size: 1.4rem; font-weight: 700; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+    th, td { padding: 0.5rem 0.75rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border-color); }
+    th { background: rgba(99, 102, 241, 0.12); color: var(--text-muted); font-weight: 600; }
+    td:first-child, th:first-child, td.name, th.name { text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    .buy { color: var(--color-buy); font-weight: 700; }
+    .sell { color: var(--color-sell); font-weight: 700; }
+    .pos { color: var(--color-buy); }
+    .neg { color: var(--color-sell); }
+    .hit { color: var(--color-buy); font-weight: 700; }
+    .miss { color: var(--color-sell); font-weight: 700; }
+    .badge-fresh {
+        display: inline-block; font-size: 0.7rem; background: rgba(99,102,241,0.25);
+        color: #a5b4fc; border-radius: 999px; padding: 0 0.5rem; margin-left: 0.4rem;
+    }
+    a { color: #a5b4fc; }
+    .entry-list { list-style: none; }
+    .entry-list li {
+        background: var(--bg-card); border: 1px solid var(--border-color);
+        border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem;
+    }
+    .entry-list .date { font-size: 1.05rem; font-weight: 700; }
+    .entry-list .desc { color: var(--text-muted); font-size: 0.85rem; }
+    .note { color: var(--text-dim); font-size: 0.8rem; margin-top: 0.75rem; }
+    .back-link { display: inline-block; margin-bottom: 1rem; font-size: 0.85rem; }
+</style>
+<div class="container">
+    <a class="back-link" href="./index.html">&larr; レポート一覧に戻る</a>
+    <h1>週次スクリーニングレポート 2026-12-19</h1>
+    <p class="meta">RSI Breakout 自動スクリーナー（kairi法）による週次予測と答え合わせの記録</p>
+    <h2>前週予測の答え合わせ（2026-12-05 時点 → 2026-12-19、14日後）</h2>
+<div class="summary-cards">
+    <div class="summary-card"><div class="label">評価シグナル数</div><div class="value">7</div></div>
+    <div class="summary-card"><div class="label">的中 / 外れ</div><div class="value">4 / 3</div></div>
+    <div class="summary-card"><div class="label">的中率</div><div class="value">57.1%</div></div>
+    <div class="summary-card"><div class="label">新規シグナル的中率</div><div class="value">57.1%</div></div>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th class="name">銘柄</th><th>シンボル</th><th>予測</th><th>シグナル日</th><th>記録時終値</th><th>1週間後終値</th><th>変化率</th><th>判定</th></tr></thead>
+<tbody>
+<tr>
+<td class="name">アマゾン (AMZN)<span class="badge-fresh">新規</span></td>
+<td>AMZN</td>
+<td><span class="buy">BUY</span></td>
+<td>2026-12-01</td>
+<td>254.5</td>
+<td>259.4</td>
+<td class="pos">+1.93%</td>
+<td class="hit">的中</td>
+</tr>
+<tr>
+<td class="name">日産自動車 (7201)<span class="badge-fresh">新規</span></td>
+<td>7201.T</td>
+<td><span class="sell">SELL</span></td>
+<td>2026-12-03</td>
+<td>241</td>
+<td>228.5</td>
+<td class="neg">-5.19%</td>
+<td class="hit">的中</td>
+</tr>
+<tr>
+<td class="name">三菱商事 (8058)<span class="badge-fresh">新規</span></td>
+<td>8058.T</td>
+<td><span class="buy">BUY</span></td>
+<td>2026-11-30</td>
+<td>5,335</td>
+<td>4,961</td>
+<td class="neg">-7.01%</td>
+<td class="miss">外れ</td>
+</tr>
+<tr>
+<td class="name">イーライリリー (LLY)<span class="badge-fresh">新規</span></td>
+<td>LLY</td>
+<td><span class="buy">BUY</span></td>
+<td>2026-12-04</td>
+<td>1,424.1</td>
+<td>1,325</td>
+<td class="neg">-6.96%</td>
+<td class="miss">外れ</td>
+</tr>
+<tr>
+<td class="name">NTT (9432)<span class="badge-fresh">新規</span></td>
+<td>9432.T</td>
+<td><span class="buy">BUY</span></td>
+<td>2026-12-03</td>
+<td>173.5</td>
+<td>176.2</td>
+<td class="pos">+1.56%</td>
+<td class="hit">的中</td>
+</tr>
+<tr>
+<td class="name">ベライゾン (VZ)<span class="badge-fresh">新規</span></td>
+<td>VZ</td>
+<td><span class="buy">BUY</span></td>
+<td>2026-12-04</td>
+<td>48.450</td>
+<td>48.470</td>
+<td class="pos">+0.04%</td>
+<td class="hit">的中</td>
+</tr>
+<tr>
+<td class="name">ネクステラ・エナジー (NEE)<span class="badge-fresh">新規</span></td>
+<td>NEE</td>
+<td><span class="buy">BUY</span></td>
+<td>2026-12-01</td>
+<td>87.440</td>
+<td>81.330</td>
+<td class="neg">-6.99%</td>
+<td class="miss">外れ</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">判定基準: BUYシグナルは記録時終値より上昇していれば的中、SELLシグナルは下落していれば的中。「新規」はスナップショット時点でシグナル発生から5本以内のもの。</p>
+    <h2>今週の予測（2026-12-19 時点のシグナル一覧）</h2>
+<div class="summary-cards">
+    <div class="summary-card"><div class="label">スクリーニング対象</div><div class="value">73</div></div>
+    <div class="summary-card"><div class="label">シグナルあり</div><div class="value">9</div></div>
+    <div class="summary-card"><div class="label">BUY / SELL</div><div class="value">3 / 6</div></div>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th class="name">銘柄</th><th>シンボル</th><th>セクター</th><th>予測</th><th>シグナル日</th><th>終値</th><th>RSI</th></tr></thead>
+<tbody>
+<tr>
+<td class="name">アルファベット (GOOGL)<span class="badge-fresh">新規</span></td>
+<td>GOOGL</td>
+<td>テクノロジー</td>
+<td><span class="sell">SELL</span></td>
+<td>2026-12-10</td>
+<td>279.9</td>
+<td>48.8</td>
+</tr>
+<tr>
+<td class="name">アマゾン (AMZN)<span class="badge-fresh">新規</span></td>
+<td>AMZN</td>
+<td>テクノロジー</td>
+<td><span class="buy">BUY</span></td>
+<td>2026-12-17</td>
+<td>259.4</td>
+<td>51.0</td>
+</tr>
+<tr>
+<td class="name">ソニーグループ (6758)<span class="badge-fresh">新規</span></td>
+<td>6758.T</td>
+<td>テクノロジー</td>
+<td><span class="buy">BUY</span></td>
+<td>2026-12-17</td>
+<td>4,084</td>
+<td>45.9</td>
+</tr>
+<tr>
+<td class="name">INPEX (1605)<span class="badge-fresh">新規</span></td>
+<td>1605.T</td>
+<td>エネルギー</td>
+<td><span class="sell">SELL</span></td>
+<td>2026-12-14</td>
+<td>3,252</td>
+<td>40.8</td>
+</tr>
+<tr>
+<td class="name">三菱UFJフィナンシャルG (8306)<span class="badge-fresh">新規</span></td>
+<td>8306.T</td>
+<td>金融</td>
+<td><span class="sell">SELL</span></td>
+<td>2026-12-16</td>
+<td>2,997.5</td>
+<td>40.1</td>
+</tr>
+<tr>
+<td class="name">三井住友フィナンシャルG (8316)<span class="badge-fresh">新規</span></td>
+<td>8316.T</td>
+<td>金融</td>
+<td><span class="sell">SELL</span></td>
+<td>2026-12-14</td>
+<td>2,899</td>
+<td>40.1</td>
+</tr>
+<tr>
+<td class="name">住友商事 (8053)<span class="badge-fresh">新規</span></td>
+<td>8053.T</td>
+<td>商社</td>
+<td><span class="sell">SELL</span></td>
+<td>2026-12-11</td>
+<td>1,604</td>
+<td>51.7</td>
+</tr>
+<tr>
+<td class="name">第一三共 (4568)<span class="badge-fresh">新規</span></td>
+<td>4568.T</td>
+<td>医薬品</td>
+<td><span class="buy">BUY</span></td>
+<td>2026-12-18</td>
+<td>2,975</td>
+<td>55.0</td>
+</tr>
+<tr>
+<td class="name">メタプラネット (3350)<span class="badge-fresh">新規</span></td>
+<td>3350.T</td>
+<td>暗号資産</td>
+<td><span class="sell">SELL</span></td>
+<td>2026-12-15</td>
+<td>136</td>
+<td>35.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">この一覧が来週の答え合わせの対象になります。</p>
+    <p class="note">&copy; 2026 tamarin0509-art — このページは自動生成されています。</p>
+</div>
+<script type="application/json" id="weekly-report-data">
+{
+ "date": "2026-12-19",
+ "snapshot": {
+  "date": "2026-12-19",
+  "screenerUpdatedAt": "2026-12-19T01:01:23.687Z",
+  "totalSymbols": 73,
+  "signalCount": 9,
+  "entries": [
+   {
+    "symbol": "GOOGL",
+    "name": "アルファベット (GOOGL)",
+    "type": "stock",
+    "sector": "テクノロジー",
+    "close": 279.92,
+    "rsi": 48.84,
+    "signal": {
+     "time": "2026-12-10",
+     "type": "SELL",
+     "price": 271.98,
+     "status": "confirmed",
+     "barsAgo": 5
+    }
+   },
+   {
+    "symbol": "AMZN",
+    "name": "アマゾン (AMZN)",
+    "type": "stock",
+    "sector": "テクノロジー",
+    "close": 259.43,
+    "rsi": 50.96,
+    "signal": {
+     "time": "2026-12-17",
+     "type": "BUY",
+     "price": 259.43,
+     "status": "confirmed",
+     "barsAgo": 0
+    }
+   },
+   {
+    "symbol": "6758.T",
+    "name": "ソニーグループ (6758)",
+    "type": "stock",
+    "sector": "テクノロジー",
+    "close": 4084,
+    "rsi": 45.9,
+    "signal": {
+     "time": "2026-12-17",
+     "type": "BUY",
+     "price": 4056,
+     "status": "confirmed",
+     "barsAgo": 1
+    }
+   },
+   {
+    "symbol": "1605.T",
+    "name": "INPEX (1605)",
+    "type": "stock",
+    "sector": "エネルギー",
+    "close": 3252,
+    "rsi": 40.76,
+    "signal": {
+     "time": "2026-12-14",
+     "type": "SELL",
+     "price": 3265,
+     "status": "confirmed",
+     "barsAgo": 4
+    }
+   },
+   {
+    "symbol": "8306.T",
+    "name": "三菱UFJフィナンシャルG (8306)",
+    "type": "stock",
+    "sector": "金融",
+    "close": 2997.5,
+    "rsi": 40.09,
+    "signal": {
+     "time": "2026-12-16",
+     "type": "SELL",
+     "price": 2920.5,
+     "status": "confirmed",
+     "barsAgo": 2
+    }
+   },
+   {
+    "symbol": "8316.T",
+    "name": "三井住友フィナンシャルG (8316)",
+    "type": "stock",
+    "sector": "金融",
+    "close": 2899,
+    "rsi": 40.06,
+    "signal": {
+     "time": "2026-12-14",
+     "type": "SELL",
+     "price": 2905,
+     "status": "confirmed",
+     "barsAgo": 4
+    }
+   },
+   {
+    "symbol": "8053.T",
+    "name": "住友商事 (8053)",
+    "type": "stock",
+    "sector": "商社",
+    "close": 1604,
+    "rsi": 51.72,
+    "signal": {
+     "time": "2026-12-11",
+     "type": "SELL",
+     "price": 1575,
+     "status": "confirmed",
+     "barsAgo": 5
+    }
+   },
+   {
+    "symbol": "4568.T",
+    "name": "第一三共 (4568)",
+    "type": "stock",
+    "sector": "医薬品",
+    "close": 2975,
+    "rsi": 55.02,
+    "signal": {
+     "time": "2026-12-18",
+     "type": "BUY",
+     "price": 2975,
+     "status": "confirmed",
+     "barsAgo": 0
+    }
+   },
+   {
+    "symbol": "3350.T",
+    "name": "メタプラネット (3350)",
+    "type": "stock",
+    "sector": "暗号資産",
+    "close": 136,
+    "rsi": 35.76,
+    "signal": {
+     "time": "2026-12-15",
+     "type": "SELL",
+     "price": 123,
+     "status": "confirmed",
+     "barsAgo": 3
+    }
+   }
+  ]
+ },
+ "report": {
+  "reportDate": "2026-12-19",
+  "snapshotDate": "2026-12-05",
+  "elapsedDays": 14,
+  "summary": {
+   "total": 7,
+   "wins": 4,
+   "losses": 3,
+   "winRate": 57.1,
+   "freshTotal": 7,
+   "freshWins": 4,
+   "freshWinRate": 57.1
+  },
+  "evaluations": [
+   {
+    "symbol": "AMZN",
+    "name": "アマゾン (AMZN)",
+    "sector": "テクノロジー",
+    "signalType": "BUY",
+    "signalTime": "2026-12-01",
+    "signalPrice": 262.48,
+    "snapClose": 254.52,
+    "fresh": true,
+    "evalClose": 259.43,
+    "changePercent": 1.9291214835769277,
+    "correct": true
+   },
+   {
+    "symbol": "7201.T",
+    "name": "日産自動車 (7201)",
+    "sector": "自動車",
+    "signalType": "SELL",
+    "signalTime": "2026-12-03",
+    "signalPrice": 252,
+    "snapClose": 241,
+    "fresh": true,
+    "evalClose": 228.5,
+    "changePercent": -5.186721991701245,
+    "correct": true
+   },
+   {
+    "symbol": "8058.T",
+    "name": "三菱商事 (8058)",
+    "sector": "商社",
+    "signalType": "BUY",
+    "signalTime": "2026-11-30",
+    "signalPrice": 5292,
+    "snapClose": 5335,
+    "fresh": true,
+    "evalClose": 4961,
+    "changePercent": -7.010309278350515,
+    "correct": false
+   },
+   {
+    "symbol": "LLY",
+    "name": "イーライリリー (LLY)",
+    "sector": "医薬品",
+    "signalType": "BUY",
+    "signalTime": "2026-12-04",
+    "signalPrice": 1424.0699,
+    "snapClose": 1424.0699,
+    "fresh": true,
+    "evalClose": 1325,
+    "changePercent": -6.956814409180333,
+    "correct": false
+   },
+   {
+    "symbol": "9432.T",
+    "name": "NTT (9432)",
+    "sector": "通信",
+    "signalType": "BUY",
+    "signalTime": "2026-12-03",
+    "signalPrice": 169.6,
+    "snapClose": 173.5,
+    "fresh": true,
+    "evalClose": 176.2,
+    "changePercent": 1.556195965417861,
+    "correct": true
+   },
+   {
+    "symbol": "VZ",
+    "name": "ベライゾン (VZ)",
+    "sector": "通信",
+    "signalType": "BUY",
+    "signalTime": "2026-12-04",
+    "signalPrice": 48.45,
+    "snapClose": 48.45,
+    "fresh": true,
+    "evalClose": 48.47,
+    "changePercent": 0.04127966976263368,
+    "correct": true
+   },
+   {
+    "symbol": "NEE",
+    "name": "ネクステラ・エナジー (NEE)",
+    "sector": "再エネ・太陽光",
+    "signalType": "BUY",
+    "signalTime": "2026-12-01",
+    "signalPrice": 85.73,
+    "snapClose": 87.44,
+    "fresh": true,
+    "evalClose": 81.33,
+    "changePercent": -6.987648673376029,
+    "correct": false
+   }
+  ]
+ }
+}
+</script>
