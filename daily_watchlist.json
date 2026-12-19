@@ -1,44 +1,8 @@
 {
-  "generatedAt": "2026-12-19T09:12:57.840Z",
+  "generatedAt": "2026-12-20T08:48:03.294Z",
   "tradingDay": "2026-12-18",
-  "totalAlerts": 56,
+  "totalAlerts": 57,
   "alerts": [
-    {
-      "symbol": "AUDUSD=X",
-      "name": "豪ドル / 米ドル (AUD/USD)",
-      "sector": "為替",
-      "type": "forex",
-      "triggers": [
-        "D1",
-        "D10"
-      ],
-      "triggerDetails": "日足RSIブレイク(BUY) ＋ RSI極端値(29.9)",
-      "dailyRsi": 29.95,
-      "dailyKairi25": -1.91,
-      "bollinger": {
-        "upper": 0.6724,
-        "mid": 0.6561,
-        "lower": 0.6398,
-        "percentB": 0.197
-      },
-      "maCross": null,
-      "close": 0.6462,
-      "changePercent": 0.25,
-      "action": "BUY",
-      "priority": "HIGH",
-      "note": "日足RSI抵抗線を上方ブレイク。短期上昇の初動、分割エントリー検討。",
-      "tradePlan": {
-        "entryType": "成行 / 押し目買付",
-        "entryTarget": 0.6462,
-        "entryRange": "0.623 〜 0.646",
-        "stopLoss": 0.62,
-        "stopLossPct": -4.5,
-        "takeProfit": 0.7,
-        "takeProfitPct": 8.1,
-        "riskRewardRatio": 1.8,
-        "executionNote": "【買付指示】エントリー: 0.646以下 | 損切り(SL): 0.617 (-4.5%) | 利確(TP): 0.699 (+8.1%) | RR: 1:1.8"
-      }
-    },
     {
       "symbol": "MSFT",
       "name": "マイクロソフト (MSFT)",
@@ -472,6 +436,42 @@
       }
     },
     {
+      "symbol": "BTC-USD",
+      "name": "ビットコイン (BTC/USD)",
+      "sector": "暗号資産",
+      "type": "crypto",
+      "triggers": [
+        "D1",
+        "D3"
+      ],
+      "triggerDetails": "日足RSIブレイク(BUY) ＋ 25日乖離率 -7.5% (買圏)",
+      "dailyRsi": 37.21,
+      "dailyKairi25": -7.47,
+      "bollinger": {
+        "upper": 58543.1594,
+        "mid": 48556.5334,
+        "lower": 38569.9074,
+        "percentB": 0.424
+      },
+      "maCross": null,
+      "close": 47048.0391,
+      "changePercent": 2.94,
+      "action": "BUY",
+      "priority": "HIGH",
+      "note": "25日乖離率(-7.5%)押し目圏 ＋ 日足RSIブレイクアウト。短期の押し目買いポイント。",
+      "tradePlan": {
+        "entryType": "成行 / 押し目買付",
+        "entryTarget": 47048.0391,
+        "entryRange": "40,653 〜 47,048",
+        "stopLoss": 40250.97,
+        "stopLossPct": -14.45,
+        "takeProfit": 61417.13,
+        "takeProfitPct": 30.54,
+        "riskRewardRatio": 2.11,
+        "executionNote": "【買付指示】エントリー: 47,048以下 | 損切り(SL): 40,251 (-14.4%) | 利確(TP): 61,417 (+30.5%) | RR: 1:2.1"
+      }
+    },
+    {
       "symbol": "9519.T",
       "name": "レノバ (9519)",
       "sector": "再エネ・太陽光",
@@ -578,6 +578,41 @@
       }
     },
     {
+      "symbol": "AUDUSD=X",
+      "name": "豪ドル / 米ドル (AUD/USD)",
+      "sector": "為替",
+      "type": "forex",
+      "triggers": [
+        "D1"
+      ],
+      "triggerDetails": "日足RSIブレイク(BUY)",
+      "dailyRsi": 30.29,
+      "dailyKairi25": -1.91,
+      "bollinger": {
+        "upper": 0.6724,
+        "mid": 0.6561,
+        "lower": 0.6398,
+        "percentB": 0.197
+      },
+      "maCross": null,
+      "close": 0.6462,
+      "changePercent": 0.25,
+      "action": "BUY",
+      "priority": "HIGH",
+      "note": "日足RSI抵抗線を上方ブレイク。短期上昇の初動、分割エントリー検討。",
+      "tradePlan": {
+        "entryType": "成行 / 押し目買付",
+        "entryTarget": 0.6462,
+        "entryRange": "0.623 〜 0.646",
+        "stopLoss": 0.62,
+        "stopLossPct": -4.5,
+        "takeProfit": 0.7,
+        "takeProfitPct": 8.1,
+        "riskRewardRatio": 1.8,
+        "executionNote": "【買付指示】エントリー: 0.646以下 | 損切り(SL): 0.617 (-4.5%) | 利確(TP): 0.699 (+8.1%) | RR: 1:1.8"
+      }
+    },
+    {
       "symbol": "NVDA",
       "name": "エヌビディア (NVDA)",
       "sector": "半導体",
@@ -586,7 +621,7 @@
         "D1"
       ],
       "triggerDetails": "日足RSIブレイク(BUY)",
-      "dailyRsi": 44.35,
+      "dailyRsi": 44.36,
       "dailyKairi25": -0.81,
       "bollinger": {
         "upper": 165.9848,
@@ -656,7 +691,7 @@
         "D1"
       ],
       "triggerDetails": "日足RSIブレイク(BUY)",
-      "dailyRsi": 48.48,
+      "dailyRsi": 48.46,
       "dailyKairi25": -0.22,
       "bollinger": {
         "upper": 852.3696,
@@ -800,7 +835,7 @@
         "D9"
       ],
       "triggerDetails": "日足RSIブレイク(BUY) ＋ 日足RSI下抜け(SELL) ＋ 25日乖離率 +3.1% (売圏) ＋ MAゴールデンクロス(5/25) ＋ 最適化シグナルBUY確定(1日前)",
-      "dailyRsi": 55.77,
+      "dailyRsi": 55.78,
       "dailyKairi25": 3.11,
       "bollinger": {
         "upper": 265.4913,
@@ -1081,7 +1116,7 @@
         "D3"
       ],
       "triggerDetails": "25日乖離率 -2.5% (買圏)",
-      "dailyRsi": 40.98,
+      "dailyRsi": 41.05,
       "dailyKairi25": -2.5,
       "bollinger": {
         "upper": 364.2647,
@@ -1291,7 +1326,7 @@
         "D3"
       ],
       "triggerDetails": "25日乖離率 -3.0% (買圏)",
-      "dailyRsi": 39.59,
+      "dailyRsi": 39.63,
       "dailyKairi25": -3.04,
       "bollinger": {
         "upper": 168.446,
@@ -1676,7 +1711,7 @@
         "D3"
       ],
       "triggerDetails": "25日乖離率 -5.0% (買圏)",
-      "dailyRsi": 35.95,
+      "dailyRsi": 35.99,
       "dailyKairi25": -5.02,
       "bollinger": {
         "upper": 1445.3535,
@@ -1781,7 +1816,7 @@
         "D3"
       ],
       "triggerDetails": "25日乖離率 -3.4% (買圏)",
-      "dailyRsi": 42.91,
+      "dailyRsi": 42.92,
       "dailyKairi25": -3.42,
       "bollinger": {
         "upper": 1131.8465,
@@ -1843,38 +1878,38 @@
       }
     },
     {
-      "symbol": "BTC-USD",
-      "name": "ビットコイン (BTC/USD)",
+      "symbol": "ETH-USD",
+      "name": "イーサリアム (ETH/USD)",
       "sector": "暗号資産",
       "type": "crypto",
       "triggers": [
-        "D3"
+        "D4"
       ],
-      "triggerDetails": "25日乖離率 -10.8% (買圏)",
-      "dailyRsi": 34.13,
-      "dailyKairi25": -10.81,
+      "triggerDetails": "25日乖離率 +3.1% (売圏)",
+      "dailyRsi": 49.68,
+      "dailyKairi25": 3.11,
       "bollinger": {
-        "upper": 60319.1051,
-        "mid": 49207.3842,
-        "lower": 38095.6633,
-        "percentB": 0.347
+        "upper": 1676.1069,
+        "mid": 1479.6541,
+        "lower": 1283.2014,
+        "percentB": 0.716
       },
       "maCross": null,
-      "close": 45808.3984,
-      "changePercent": 2.31,
-      "action": "BUY",
+      "close": 1564.52,
+      "changePercent": 3.28,
+      "action": "SELL",
       "priority": "MEDIUM",
-      "note": "25日乖離率(-10.8%)下限到達。売られ過ぎからの自律反発狙い。",
+      "note": "25日乖離率(+3.1%)上限到達。短期的過熱感、利益確定・手仕舞い推奨。",
       "tradePlan": {
-        "entryType": "成行 / 押し目買付",
-        "entryTarget": 45808.3984,
-        "entryRange": "40,653 〜 45,808",
-        "stopLoss": 40250.97,
-        "stopLossPct": -12.13,
-        "takeProfit": 61417.13,
-        "takeProfitPct": 34.07,
-        "riskRewardRatio": 2.81,
-        "executionNote": "【買付指示】エントリー: 45,808以下 | 損切り(SL): 40,251 (-12.1%) | 利確(TP): 61,417 (+34.1%) | RR: 1:2.8"
+        "entryType": "成行 / 戻り売り",
+        "entryTarget": 1564.52,
+        "entryRange": "1,565 〜 1,731",
+        "stopLoss": 1748.45,
+        "stopLossPct": 11.76,
+        "takeProfit": 1233.45,
+        "takeProfitPct": -21.16,
+        "riskRewardRatio": 1.8,
+        "executionNote": "【空売り指示】エントリー: 1,565以上 | 損切り(SL): 1,748 (+11.8%) | 利確(TP): 1,233 (-21.2%) | RR: 1:1.8"
       }
     },
     {
@@ -1885,40 +1920,40 @@
       "triggers": [
         "D10"
       ],
-      "triggerDetails": "RSI極端値(26.5)",
-      "dailyRsi": 26.49,
-      "dailyKairi25": -1.36,
+      "triggerDetails": "RSI極端値(23.7)",
+      "dailyRsi": 23.68,
+      "dailyKairi25": -1.8,
       "bollinger": {
-        "upper": 1.1024,
-        "mid": 1.0851,
-        "lower": 1.0678,
-        "percentB": 0.154
+        "upper": 1.1017,
+        "mid": 1.0836,
+        "lower": 1.0655,
+        "percentB": 0.039
       },
       "maCross": null,
-      "close": 1.0731,
-      "changePercent": 0.55,
+      "close": 1.0669,
+      "changePercent": -0.58,
       "action": "BUY",
       "priority": "LOW",
-      "note": "日足RSI(26.5)低下。反転の兆候をウォッチ。",
+      "note": "日足RSI(23.7)低下。反転の兆候をウォッチ。",
       "tradePlan": {
         "entryType": "成行 / 押し目買付",
-        "entryTarget": 1.0731,
-        "entryRange": "1.035 〜 1.073",
+        "entryTarget": 1.0669,
+        "entryRange": "1.029 〜 1.067",
         "stopLoss": 1.02,
         "stopLossPct": -4.5,
-        "takeProfit": 1.16,
+        "takeProfit": 1.15,
         "takeProfitPct": 8.1,
         "riskRewardRatio": 1.8,
-        "executionNote": "【買付指示】エントリー: 1.073以下 | 損切り(SL): 1.025 (-4.5%) | 利確(TP): 1.160 (+8.1%) | RR: 1:1.8"
+        "executionNote": "【買付指示】エントリー: 1.067以下 | 損切り(SL): 1.019 (-4.5%) | 利確(TP): 1.153 (+8.1%) | RR: 1:1.8"
       }
     }
   ],
   "marketSummary": {
     "nikkei": {
       "name": "日経平均",
-      "dailyRsi": 47.7,
-      "changePercent": 2.99,
-      "close": 59765.9609,
+      "dailyRsi": 52.9,
+      "changePercent": 1.2,
+      "close": 60482.3516,
       "trend": "揉み合い・中立"
     },
     "sp500": {
